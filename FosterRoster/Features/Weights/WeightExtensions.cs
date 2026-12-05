@@ -52,7 +52,7 @@ public static class WeightExtensions
         public string Format(WeightUnit from, WeightUnit to)
         {
             value = value.Convert(from, to);
-            var format = to switch
+            string format = to switch
             {
                 WeightUnit.g => "N0",
                 WeightUnit.kg => "N2",

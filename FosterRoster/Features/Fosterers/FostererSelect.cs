@@ -11,7 +11,7 @@ public sealed class FostererSelect(FostererRepository fostererRepository) : AppI
         if (Items is null)
         {
             // Get all choices from db.
-            await using var query = await fostererRepository.CreateQueryAsync();
+            await using Query<Fosterer> query = await fostererRepository.CreateQueryAsync();
             Items =
             [
                 Select,

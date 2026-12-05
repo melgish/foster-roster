@@ -1,7 +1,7 @@
-﻿namespace FosterRoster.Features.Account;
-
-using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+
+namespace FosterRoster.Features.Account;
 
 /// <summary>
 ///     Database entity for application roles.
@@ -12,19 +12,17 @@ public sealed class ApplicationRole : IdentityRole<int>, IIdBearer
 }
 
 /// <summary>
-///     Database configuration for the <see cref="ApplicationRole"/> entity.
+///     Database configuration for the <see cref="ApplicationRole" /> entity.
 /// </summary>
 [UsedImplicitly]
 public class ApplicationRoleConfiguration : IEntityTypeConfiguration<ApplicationRole>
 {
     public void Configure(EntityTypeBuilder<ApplicationRole> builder)
-    {
         // Add navigation property for Role to UserRoles
         // This needs to match the existing relation set up by the IdentityDbContext
-        builder.HasMany(e => e.UserRoles)
+        => builder.HasMany(e => e.UserRoles)
             .WithOne(e => e.Role)
             .HasForeignKey(e => e.RoleId)
             .HasConstraintName("FK_AspNetUserRoles_AspNetRoles_RoleId")
             .IsRequired();
-    }
 }

@@ -1,4 +1,3 @@
-@using JetBrains.Annotations
 @inject TimeProvider TimeProvider
 @inject DialogService DialogService
 
@@ -7,21 +6,27 @@
 
     [Parameter] public FelineFormDto Feline { get; set; } = null!;
 
-    private void Cancel() => DialogService.Close();
+    private void Cancel()
+    {
+        DialogService.Close();
+    }
 
     protected override void OnInitialized()
-        => _model = new InactivateModel(TimeProvider.GetLocalNow());
-
-    private void Submit() => DialogService.Close(_model.Value);
-
-    public sealed class InactivateModel(DateTimeOffset? value = null)
     {
+        _model = new InactivateModel(TimeProvider.GetLocalNow());
+    }
+
+    private void Submit()
+    {
+        DialogService.Close(_model.Value);
+    }
+
+    public sealed class InactivateModel(DateTimeOffset? value = null) {
         public DateTimeOffset? Value { get; set; } = value;
     }
 
     [UsedImplicitly]
-    public sealed class InactivateModelValidator : AbstractValidator<InactivateModel>
-    {
+    public sealed class InactivateModelValidator : AbstractValidator<InactivateModel> {
         public InactivateModelValidator()
         {
             RuleFor(x => x.Value)
@@ -29,6 +34,7 @@
                 .WithMessage("Please enter an inactivation date.");
         }
     }
+
 }
 
 <EditForm FormName="inactivate"

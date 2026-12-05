@@ -1,7 +1,9 @@
-﻿namespace FosterRoster.Features.Users;
+﻿using FosterRoster.Data;
+
+namespace FosterRoster.Features.Users;
 
 public sealed class RoleSelect(
-    IDbContextFactory<Data.FosterRosterDbContext> dbContextFactory
+    IDbContextFactory<FosterRosterDbContext> dbContextFactory
 ) : AppItemSelect<string>
 {
     private static readonly ListItemDto<string> Select = new("", "Select a role...");
@@ -12,7 +14,7 @@ public sealed class RoleSelect(
         if (Items is null)
         {
             // Get all choices from db.
-            await using var db = await dbContextFactory.CreateDbContextAsync();
+            await using FosterRosterDbContext db = await dbContextFactory.CreateDbContextAsync();
             Items =
             [
                 Select,

@@ -30,8 +30,8 @@
 @code {
 
     private sealed record Item(
-        int Id, 
-        [UsedImplicitly] string Name, 
+        int Id,
+        [UsedImplicitly] string Name,
         bool IsActive
     );
 
@@ -56,7 +56,7 @@
     [Parameter] public EventCallback<int> ValueChanged { get; set; }
 
     [Parameter] public Expression<Func<int>> ValueExpression { get; set; } = null!;
-    
+
     [Parameter] public RenderFragment? Helper { get; set; }
 
     public override async Task SetParametersAsync(ParameterView parameters)

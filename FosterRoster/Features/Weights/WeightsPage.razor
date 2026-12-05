@@ -200,15 +200,20 @@
         }
     }
 
-    protected override void OnInitialized() => Reset();
+    protected override void OnInitialized()
+    {
+        Reset();
+    }
 
-    private void Reset() =>
+    private void Reset()
+    {
         // Start a new form, but keep the selected unit type
         _model = new WeightFromDto
-    {
-        DateTime = TimeProvider.GetUtcNow(),
-        Units = _model.Units
-    };
+        {
+            DateTime = TimeProvider.GetUtcNow(),
+            Units = _model.Units
+        };
+    }
 
     private async Task SaveAsync()
     {

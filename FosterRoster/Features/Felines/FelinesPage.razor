@@ -23,7 +23,7 @@
             PagerHorizontalAlign="HorizontalAlign.Center"
             PagerPosition="PagerPosition.Top"
             PageSize="20"
-            PageSizeOptions="@( [10, 20, 50, 100])"
+            PageSizeOptions="@([10, 20, 50, 100])"
             PagingSummaryFormat="Showing {0} to {1} of {2}"
             ShowPagingSummary="true">
             <HeaderTemplate>
@@ -41,7 +41,7 @@
                     Width="4ch">
                     <Template>
                         <RadzenLink Path="@($"/felines/{context.Id}")">
-                            <AppGridButton ButtonStyle="ButtonStyle.Secondary" Icon="Edit" aria-label="Edit" />
+                            <AppGridButton ButtonStyle="ButtonStyle.Secondary" Icon="Edit" aria-label="Edit"/>
                         </RadzenLink>
                     </Template>
                 </RadzenDataGridColumn>

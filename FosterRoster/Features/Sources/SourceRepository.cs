@@ -1,6 +1,7 @@
-namespace FosterRoster.Features.Sources;
+using FosterRoster.Data;
+using Microsoft.EntityFrameworkCore.ChangeTracking;
 
-using Data;
+namespace FosterRoster.Features.Sources;
 
 public sealed class SourceRepository(
     IDbContextFactory<FosterRosterDbContext> dbContextFactory
@@ -13,11 +14,8 @@ public sealed class SourceRepository(
     /// <returns>A Result with Updated Dto if successful, or Errors on failure.</returns>
     public async Task<Result<IdOnlyDto>> AddAsync(SourceFormDto dto)
     {
-        await using var db = await dbContextFactory.CreateDbContextAsync();
-        var entry = db.Sources.Add(new Source
-        {
-            Name = dto.Name.TrimToNull()
-        });
+        await using FosterRosterDbContext db = await dbContextFactory.CreateDbContextAsync();
+        EntityEntry<Source> entry = db.Sources.Add(new Source { Name = dto.Name.TrimToNull() });
         await db.SaveChangesAsync();
         return Result.Ok(entry.Entity.ToIdOnly());
     }
@@ -36,16 +34,16 @@ public sealed class SourceRepository(
     /// <returns>A Result instance indicating success or failure.</returns>
     public async Task<Result> DeleteByKeyAsync(int sourceId)
     {
-        await using var db = await dbContextFactory.CreateDbContextAsync();
+        await using FosterRosterDbContext db = await dbContextFactory.CreateDbContextAsync();
         return await db
                 .Sources
                 .Where(e => e.Id == sourceId)
                 .ExecuteDeleteAsync() switch
-        {
-            0 => Result.Fail(new NotFoundError()),
-            1 => Result.Ok(),
-            _ => Result.Fail(new MultipleChangesError())
-        };
+            {
+                0 => Result.Fail(new NotFoundError()),
+                1 => Result.Ok(),
+                _ => Result.Fail(new MultipleChangesError())
+            };
     }
 
     /// <summary>
@@ -55,8 +53,8 @@ public sealed class SourceRepository(
     /// <returns>Result with Source if successful, or Errors on failure.</returns>
     public async Task<Result<SourceFormDto>> GetByKeyAsync(int sourceId)
     {
-        await using var db = await dbContextFactory.CreateDbContextAsync();
-        var dto = await db
+        await using FosterRosterDbContext db = await dbContextFactory.CreateDbContextAsync();
+        SourceFormDto? dto = await db
             .Sources
             .SelectToFormDto()
             .FirstOrDefaultAsync(e => e.Id == sourceId);
@@ -71,10 +69,13 @@ public sealed class SourceRepository(
     /// <returns>Result with updated Source if found, or Errors on failure.</returns>
     public async Task<Result<IdOnlyDto>> UpdateAsync(int sourceId, SourceFormDto dto)
     {
-        await using var db = await dbContextFactory.CreateDbContextAsync();
+        await using FosterRosterDbContext db = await dbContextFactory.CreateDbContextAsync();
 
-        var existing = await db.Sources.FindAsync(sourceId);
-        if (existing is null) return Result.Fail(new NotFoundError());
+        Source? existing = await db.Sources.FindAsync(sourceId);
+        if (existing is null)
+        {
+            return Result.Fail(new NotFoundError());
+        }
 
         existing.Name = dto.Name.TrimToNull();
 

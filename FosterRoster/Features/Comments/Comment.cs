@@ -1,8 +1,7 @@
-namespace FosterRoster.Features.Comments;
-
-using Felines;
-using Microsoft.EntityFrameworkCore;
+using FosterRoster.Features.Felines;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+
+namespace FosterRoster.Features.Comments;
 
 /// <summary>
 ///     Database entity representing a single journal entry.
@@ -20,11 +19,6 @@ public sealed class Comment : IIdBearer
     public int FelineId { get; init; }
 
     /// <summary>
-    ///     Unique identifier for the comment.
-    /// </summary>
-    public int Id { get; init; }
-
-    /// <summary>
     ///     If comment was edited, indicates the time of edit.
     /// </summary>
     public DateTimeOffset? Modified { get; set; }
@@ -38,10 +32,15 @@ public sealed class Comment : IIdBearer
     ///     Time comment was added to system.
     /// </summary>
     public DateTimeOffset TimeStamp { get; init; }
+
+    /// <summary>
+    ///     Unique identifier for the comment.
+    /// </summary>
+    public int Id { get; init; }
 }
 
 /// <summary>
-///     Database configuration for <see cref="Comment"/> entity.
+///     Database configuration for <see cref="Comment" /> entity.
 /// </summary>
 internal sealed class CommentConfiguration : IEntityTypeConfiguration<Comment>
 {

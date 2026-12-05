@@ -1,5 +1,4 @@
 ﻿@page "/planner"
-@using System.Runtime.CompilerServices
 @attribute [Authorize(Roles = "Admin,User")]
 @rendermode @(new InteractiveServerRenderMode(false))
 @inject NotificationService NotificationService
@@ -72,15 +71,15 @@
     private IEnumerable<ChoreGridDto>? _data;
     private RadzenDataGrid<ChoreGridDto>? _grid;
     private bool _isLoading;
-    
+
     private DateTimeOffset _dateFilter = DateTimeOffset.MinValue;
 
     protected override void OnInitialized()
     {
         _dateFilter = TimeProvider.GetLocalNow().AddDays(2);
-        base.OnInitialized();   
+        base.OnInitialized();
     }
-    
+
     /// <summary>
     ///     Loads paged data for the grid.
     /// </summary>

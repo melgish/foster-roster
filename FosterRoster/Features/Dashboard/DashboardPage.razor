@@ -1,6 +1,6 @@
 ﻿@page "/"
-@using System.Security.Claims
 @using FosterRoster.Data
+@using System.Security.Claims
 @attribute [AllowAnonymous]
 @inject AuthenticationStateProvider AuthenticationStateProvider
 @inject IDbContextFactory<FosterRosterDbContext> DbContextFactory
@@ -36,7 +36,7 @@
                 .Users
                 .Where(u => u.Id == userId)
                 .SelectMany(f => f.Fosterers);
-                
+
             _userFelines = UserFelines.Some(await dbContext
                 .Felines
                 .IgnoreQueryFilters()
@@ -50,7 +50,7 @@
         {
             _userFelines = UserFelines.None;
         }
-        
+
         _felines = await dbContext
             .Felines
             .OrderBy(f => f.Name)
@@ -64,7 +64,7 @@
     /// <param name="feline">Updated card</param>
     private void OnFelineChanged(FelineCardDto feline)
     {
-        _felines = _felines.Select(f => f.Id == feline.Id ? feline : f).ToList();
+        _felines = [.. _felines.Select(f => f.Id == feline.Id ? feline : f)];
     }
 
     protected override async Task OnInitializedAsync()

@@ -7,7 +7,9 @@ public static class NavigationManagerExtensions
         IResultBase result)
     {
         if (result.IsSuccess)
+        {
             return true;
+        }
 
         navigationManager.NavigateTo("/not-found");
         return false;

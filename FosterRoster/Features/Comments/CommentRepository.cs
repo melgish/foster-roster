@@ -1,7 +1,10 @@
+using FosterRoster.Data;
+using Microsoft.EntityFrameworkCore.ChangeTracking;
+
 namespace FosterRoster.Features.Comments;
 
 public sealed class CommentRepository(
-    IDbContextFactory<Data.FosterRosterDbContext> dbContextFactory,
+    IDbContextFactory<FosterRosterDbContext> dbContextFactory,
     TimeProvider timeProvider
 ) : IRepository
 {
@@ -12,8 +15,8 @@ public sealed class CommentRepository(
     /// <returns>A Result with Comment on Success, otherwise Result with Errors.</returns>
     public async Task<Result<IdOnlyDto>> AddAsync(CommentFormDto comment)
     {
-        await using var context = await dbContextFactory.CreateDbContextAsync();
-        var entry = await context.Comments.AddAsync(new Comment
+        await using FosterRosterDbContext context = await dbContextFactory.CreateDbContextAsync();
+        EntityEntry<Comment> entry = await context.Comments.AddAsync(new Comment
         {
             FelineId = comment.FelineId,
             Text = comment.Text,
@@ -26,8 +29,8 @@ public sealed class CommentRepository(
 
     public async Task<Result<Comment>> GetByKeyAsync(int commentId)
     {
-        await using var context = await dbContextFactory.CreateDbContextAsync();
-        var comment = await context.Comments
+        await using FosterRosterDbContext context = await dbContextFactory.CreateDbContextAsync();
+        Comment? comment = await context.Comments
             .AsNoTracking()
             .FirstOrDefaultAsync(e => e.Id == commentId);
         return comment is null
@@ -42,16 +45,16 @@ public sealed class CommentRepository(
     /// <returns>A Result instance indicating success or failure.</returns>
     public async Task<Result> DeleteByKeyAsync(int commentId)
     {
-        await using var context = await dbContextFactory.CreateDbContextAsync();
+        await using FosterRosterDbContext context = await dbContextFactory.CreateDbContextAsync();
         return await context
                 .Comments
                 .Where(e => e.Id == commentId)
                 .ExecuteDeleteAsync() switch
-        {
-            0 => Result.Fail(new NotFoundError()),
-            1 => Result.Ok(),
-            _ => Result.Fail(new MultipleChangesError())
-        };
+            {
+                0 => Result.Fail(new NotFoundError()),
+                1 => Result.Ok(),
+                _ => Result.Fail(new MultipleChangesError())
+            };
     }
 
     /// <summary>
@@ -62,14 +65,18 @@ public sealed class CommentRepository(
     /// <returns>A Result instance indicating success or failure.</returns>
     public async Task<Result<IdOnlyDto>> UpdateAsync(int commentId, CommentFormDto dto)
     {
-        await using var db = await dbContextFactory.CreateDbContextAsync();
-        var existing = await db.Comments.FindAsync(commentId);
+        await using FosterRosterDbContext db = await dbContextFactory.CreateDbContextAsync();
+        Comment? existing = await db.Comments.FindAsync(commentId);
         if (existing is null)
+        {
             return Result.Fail(new NotFoundError());
+        }
 
         // Only update if comment text has actually been changed.
         if (existing.Text.Equals(dto.Text, StringComparison.Ordinal))
+        {
             return Result.Ok(existing.ToIdOnly());
+        }
 
         existing.Text = dto.Text;
         existing.Modified = timeProvider.GetUtcNow().UtcDateTime;

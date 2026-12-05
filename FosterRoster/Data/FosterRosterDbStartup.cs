@@ -1,28 +1,22 @@
-namespace FosterRoster.Data;
-
-using Features.Account;
+using FosterRoster.Features.Account;
 using Microsoft.AspNetCore.Identity;
+
+namespace FosterRoster.Data;
 
 public static class FosterRosterDbStartup
 {
-    private class SetupConfig
-    {
-        public bool AutoMigrate { get; [UsedImplicitly] init; }
-        public string? FirstUserEmail { get; [UsedImplicitly] init; }
-        public string? FirstUserPassword { get; [UsedImplicitly] init; }
-    }
 
     private static SetupConfig GetSetupConfig(IHost app)
     {
-        var config = new SetupConfig();
+        SetupConfig config = new();
         app.Services.GetRequiredService<IConfiguration>().Bind(config);
         return config;
     }
 
     private static async Task<bool> MigrateDatabaseAsync(IHost app, SetupConfig cfg)
     {
-        await using var scope = app.Services.CreateAsyncScope();
-        var db = scope.ServiceProvider.GetRequiredService<FosterRosterDbContext>();
+        await using AsyncServiceScope scope = app.Services.CreateAsyncScope();
+        FosterRosterDbContext db = scope.ServiceProvider.GetRequiredService<FosterRosterDbContext>();
         if (!await db.Database.CanConnectAsync())
         {
             // Database is not accepting connections.
@@ -48,8 +42,8 @@ public static class FosterRosterDbStartup
 
     private static async Task<bool> SeedInitialAdminUser(IHost app, SetupConfig cfg)
     {
-        await using var scope = app.Services.CreateAsyncScope();
-        var manager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
+        await using AsyncServiceScope scope = app.Services.CreateAsyncScope();
+        UserManager<ApplicationUser> manager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
 
         if (await manager.Users.AnyAsync())
         {
@@ -62,14 +56,9 @@ public static class FosterRosterDbStartup
             return false;
         }
 
-        var user = new ApplicationUser
-        {
-            UserName = cfg.FirstUserEmail,
-            Email = cfg.FirstUserEmail,
-            EmailConfirmed = true
-        };
+        ApplicationUser user = new() { UserName = cfg.FirstUserEmail, Email = cfg.FirstUserEmail, EmailConfirmed = true };
 
-        var rs = await manager.CreateAsync(user, cfg.FirstUserPassword);
+        IdentityResult rs = await manager.CreateAsync(user, cfg.FirstUserPassword);
         if (!rs.Succeeded)
         {
             // Failed to create the user.
@@ -83,14 +72,21 @@ public static class FosterRosterDbStartup
     extension(IHost app)
     {
         /// <summary>
-        /// Make sure that database is up to date and has a user
+        ///     Make sure that database is up to date and has a user
         /// </summary>
         /// <returns></returns>
         public async Task<bool> CheckDatabaseReadyAsync()
         {
-            var cfg = GetSetupConfig(app);
-            var databaseReady = await MigrateDatabaseAsync(app, cfg);
+            SetupConfig cfg = GetSetupConfig(app);
+            bool databaseReady = await MigrateDatabaseAsync(app, cfg);
             return databaseReady && await SeedInitialAdminUser(app, cfg);
         }
+    }
+
+    private class SetupConfig
+    {
+        public bool AutoMigrate { get; [UsedImplicitly] init; }
+        public string? FirstUserEmail { get; [UsedImplicitly] init; }
+        public string? FirstUserPassword { get; [UsedImplicitly] init; }
     }
 }

@@ -1,6 +1,6 @@
-﻿namespace FosterRoster.Features.Account;
+﻿using Microsoft.AspNetCore.Identity;
 
-using Microsoft.AspNetCore.Identity;
+namespace FosterRoster.Features.Account;
 
 [UsedImplicitly]
 public sealed class ApplicationUserRole : IdentityUserRole<int>

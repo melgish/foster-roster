@@ -21,11 +21,6 @@ public sealed class FostererFormDto : IIdBearer
     public string? Email { get; set; }
 
     /// <summary>
-    ///     Unique identifier for the Fosterer
-    /// </summary>
-    public int Id { get; init; }
-
-    /// <summary>
     ///     Gets / Sets teh name of the Fosterer
     /// </summary>
     public string Name { get; set; } = string.Empty;
@@ -34,10 +29,15 @@ public sealed class FostererFormDto : IIdBearer
     ///     Primary contact phone.
     /// </summary>
     public string? Phone { get; set; }
+
+    /// <summary>
+    ///     Unique identifier for the Fosterer
+    /// </summary>
+    public int Id { get; init; }
 }
 
 /// <summary>
-///     Validator for <see cref="FostererFormDto"/>.
+///     Validator for <see cref="FostererFormDto" />.
 /// </summary>
 [UsedImplicitly]
 public sealed class FostererFormDtoValidator : AbstractValidator<FostererFormDto>
@@ -64,6 +64,6 @@ public sealed class FostererFormDtoValidator : AbstractValidator<FostererFormDto
             .Matches(@"\d{3}-\d{3}-\d{4}")
             .MaximumLength(16)
             .NotEmpty().When(e => e.ContactMethod is ContactMethod.Voice or ContactMethod.Text,
-                ApplyConditionTo.CurrentValidator);
+            ApplyConditionTo.CurrentValidator);
     }
 }

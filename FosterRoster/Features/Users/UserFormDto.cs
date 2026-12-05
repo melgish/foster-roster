@@ -13,11 +13,6 @@ public class UserFormDto : IIdBearer
     public List<int> Fosterers { get; set; } = [];
 
     /// <summary>
-    ///     Unique ID for the user
-    /// </summary>
-    public int Id { get; init; }
-
-    /// <summary>
     ///     Unique name for the user. Must be an email address.
     /// </summary>
     public string UserName { get; set; } = string.Empty;
@@ -46,6 +41,11 @@ public class UserFormDto : IIdBearer
     ///     A user can have one role.
     /// </summary>
     public string Role { get; set; } = string.Empty;
+
+    /// <summary>
+    ///     Unique ID for the user
+    /// </summary>
+    public int Id { get; init; }
 }
 
 [UsedImplicitly]

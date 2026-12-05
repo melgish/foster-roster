@@ -1,5 +1,6 @@
 using FosterRoster.Data;
 using FosterRoster.Features.Felines;
+using Microsoft.EntityFrameworkCore.ChangeTracking;
 using System.Linq.Expressions;
 
 namespace FosterRoster.Features.Weights;
@@ -15,10 +16,7 @@ public sealed class WeightRepository(
             DateTime = w.DateTime,
             Value = w.Value,
             Units = w.Units,
-            Feline = new Feline
-            {
-                Name = w.Feline.Name
-            }
+            Feline = new Feline { Name = w.Feline.Name }
         };
 
     /// <summary>
@@ -28,8 +26,8 @@ public sealed class WeightRepository(
     /// <returns>Result with Weight on success, or Errors on failure.</returns>
     public async Task<Result<Weight>> AddAsync(Weight weight)
     {
-        await using var context = await contextFactory.CreateDbContextAsync();
-        var entry = await context.AddAsync(weight);
+        await using FosterRosterDbContext context = await contextFactory.CreateDbContextAsync();
+        EntityEntry<Weight> entry = await context.AddAsync(weight);
         await context.SaveChangesAsync();
         // Need to fetch feline to return name.
         await entry.Reference(w => w.Feline).LoadAsync();
@@ -51,15 +49,15 @@ public sealed class WeightRepository(
     /// <returns>A Result instance indicating success or failure.</returns>
     public async Task<Result> DeleteByKeyAsync(int felineId, DateTimeOffset dateTime)
     {
-        await using var context = await contextFactory.CreateDbContextAsync();
+        await using FosterRosterDbContext context = await contextFactory.CreateDbContextAsync();
         return await context
                 .Weights
                 .Where(e => e.FelineId == felineId && e.DateTime == dateTime)
                 .ExecuteDeleteAsync() switch
-        {
-            0 => Result.Fail(new NotFoundError()),
-            1 => Result.Ok(),
-            _ => Result.Fail(new MultipleChangesError())
-        };
+            {
+                0 => Result.Fail(new NotFoundError()),
+                1 => Result.Ok(),
+                _ => Result.Fail(new MultipleChangesError())
+            };
     }
 }

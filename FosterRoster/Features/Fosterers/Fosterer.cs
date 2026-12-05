@@ -1,7 +1,6 @@
-namespace FosterRoster.Features.Fosterers;
-
-using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+
+namespace FosterRoster.Features.Fosterers;
 
 /// <summary>
 ///     Database entity representing a fosterer.
@@ -24,11 +23,6 @@ public sealed class Fosterer : IIdBearer
     public string? Email { get; set; }
 
     /// <summary>
-    ///     Unique identifier for the Fosterer
-    /// </summary>
-    public int Id { get; init; }
-
-    /// <summary>
     ///     Date and time the Fosterer was inactivated
     /// </summary>
     public DateTimeOffset? InactivatedAtUtc { get; init; }
@@ -47,10 +41,15 @@ public sealed class Fosterer : IIdBearer
     ///     Primary contact phone.
     /// </summary>
     public string? Phone { get; set; }
+
+    /// <summary>
+    ///     Unique identifier for the Fosterer
+    /// </summary>
+    public int Id { get; init; }
 }
 
 /// <summary>
-///     Database configuration for the <see cref="Fosterer"/> entity.
+///     Database configuration for the <see cref="Fosterer" /> entity.
 /// </summary>
 internal sealed class FostererConfiguration : IEntityTypeConfiguration<Fosterer>
 {

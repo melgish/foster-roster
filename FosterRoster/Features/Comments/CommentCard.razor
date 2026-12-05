@@ -39,7 +39,10 @@ else
 
     [Parameter] public EventCallback<CommentFormDto> OnSave { get; set; }
 
-    private async Task DeleteAsync() => await OnDelete.InvokeAsync(Comment);
+    private async Task DeleteAsync()
+    {
+        await OnDelete.InvokeAsync(Comment);
+    }
 
     private Task CancelAsync()
     {

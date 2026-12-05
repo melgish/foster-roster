@@ -1,6 +1,6 @@
-namespace FosterRoster.Features.Comments;
-
 using System.Text.RegularExpressions;
+
+namespace FosterRoster.Features.Comments;
 
 /// <summary>
 ///     DTO for creating or updating a journal entry.
@@ -8,8 +8,6 @@ using System.Text.RegularExpressions;
 public sealed class CommentFormDto : IIdBearer
 {
     public int FelineId { get; init; }
-
-    public int Id { get; init; }
 
     public string Text { get; set; } = string.Empty;
 
@@ -22,10 +20,12 @@ public sealed class CommentFormDto : IIdBearer
     ///     Time comment was added to system.
     /// </summary>
     public DateTimeOffset TimeStamp { get; init; }
+
+    public int Id { get; init; }
 }
 
 /// <summary>
-///     Validation for <see cref="CommentFormDto"/>.
+///     Validation for <see cref="CommentFormDto" />.
 /// </summary>
 [UsedImplicitly]
 public sealed partial class CommentFormDtoValidator : AbstractValidator<CommentFormDto>

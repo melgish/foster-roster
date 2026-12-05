@@ -21,7 +21,7 @@ public static class DateTimeExtensions
         /// <returns>Formatted time value</returns>
         public string FormatLocalTime(TimeProvider timeProvider,
             string format = "g")
-            => ToLocalTime(dateTimeOffset, timeProvider).ToString(format);
+            => dateTimeOffset.ToLocalTime(timeProvider).ToString(format);
 
         /// <summary>
         ///     Formats a DateTimeOffset as a relative time string.

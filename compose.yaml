@@ -4,10 +4,10 @@ volumes:
 services:
   db:
     environment:
-        # Development settings. change these in the real world.
-        POSTGRES_DB: mydb
-        POSTGRES_USER: myuser
-        POSTGRES_PASSWORD: mypassword
+      # Development settings. change these in the real world.
+      POSTGRES_DB: mydb
+      POSTGRES_USER: myuser
+      POSTGRES_PASSWORD: mypassword
     image: postgres:17
     shm_size: 128mb
     volumes:
@@ -15,7 +15,7 @@ services:
 
   web:
     depends_on:
-        -   db
+      - db
     environment:
       # Development settings. Change to match above in the real world.
       ConnectionStrings__Default: "Server=db;Port=5432;UserId=myuser;Password=mypassword;Database=mydb;"
@@ -31,4 +31,4 @@ services:
       FirstUserPassword: "Password#1"
     image: foster-roster:next
     ports:
-        - "8080:8080"
+      - "8080:8080"

@@ -1,16 +1,14 @@
+using FosterRoster.Features.Chores;
+using FosterRoster.Features.Comments;
+using FosterRoster.Features.Fosterers;
 using FosterRoster.Features.Microchips;
+using FosterRoster.Features.Sources;
+using FosterRoster.Features.Thumbnails;
+using FosterRoster.Features.Vaccinations;
+using FosterRoster.Features.Weights;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace FosterRoster.Features.Felines;
-
-using Chores;
-using Comments;
-using Fosterers;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using Sources;
-using Thumbnails;
-using Vaccinations;
-using Weights;
 
 /// <summary>
 ///     Database entity representing a feline.
@@ -26,7 +24,6 @@ public sealed class Feline : IIdBearer
     public Fosterer? Fosterer { get; init; }
     public int? FostererId { get; set; }
     public Gender Gender { get; set; }
-    public int Id { get; init; }
     public DateTimeOffset? InactivatedAtUtc { get; init; }
     public int? IntakeAgeInWeeks { get; set; }
     public DateOnly IntakeDate { get; set; }
@@ -41,6 +38,7 @@ public sealed class Feline : IIdBearer
     public ICollection<Vaccination> Vaccinations { get; init; } = [];
     public Weaned Weaned { get; set; }
     public ICollection<Weight> Weights { get; init; } = [];
+    public int Id { get; init; }
 }
 
 /// <summary>

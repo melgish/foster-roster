@@ -11,7 +11,7 @@ public class SourceSelect(SourceRepository sourceRepository) : AppItemSelect<int
         if (Items is null)
         {
             // Get all choices from db.
-            await using var query = await sourceRepository.CreateQueryAsync();
+            await using Query<Source> query = await sourceRepository.CreateQueryAsync();
             Items =
             [
                 Select,
