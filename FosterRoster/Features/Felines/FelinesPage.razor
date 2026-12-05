@@ -115,7 +115,8 @@
             // Load initial filter values into the grid.
             await _grid.ColumnsCollection
                 .First(e => e.Property == nameof(FelineGridDto.IsInactive))
-                .SetFilterValueAsync(_isInactiveFilter);
+                // Null is a valid filter state (show both active and inactive).
+                .SetFilterValueAsync(_isInactiveFilter!);
         }
 
         await base.OnAfterRenderAsync(firstRender);
