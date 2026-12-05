@@ -31,14 +31,7 @@ public sealed partial class ConfirmTaskComplete(DialogService dialogService)
     {
         ChoreCompletionFormDto? logEntry = (ChoreCompletionFormDto?)await dialogService.OpenAsync<ConfirmTaskComplete>(
         "Confirm Task Complete",
-        new Dictionary<string, object>
-        {
-            ["Model"] = new ChoreCompletionFormDto
-            {
-                LogDate = timeProvider.GetLocalNow(),
-                LogText = choreGridDto.Description
-            }
-        });
+        new Dictionary<string, object?> { ["Model"] = new ChoreCompletionFormDto { LogDate = timeProvider.GetLocalNow(), LogText = choreGridDto.Description } });
         if (logEntry == null)
         {
             return false;

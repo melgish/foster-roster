@@ -1,19 +1,18 @@
-﻿namespace FosterRoster.Data;
-
-using Features.Account;
-using Features.Chores;
-using Features.Comments;
-using Features.Felines;
-using Features.Fosterers;
-using Features.Microchips;
-using Features.Sources;
-using Features.Thumbnails;
-using Features.Vaccinations;
-using Features.Weights;
+﻿using FosterRoster.Features.Account;
+using FosterRoster.Features.Chores;
+using FosterRoster.Features.Comments;
+using FosterRoster.Features.Felines;
+using FosterRoster.Features.Fosterers;
+using FosterRoster.Features.Microchips;
+using FosterRoster.Features.Sources;
+using FosterRoster.Features.Thumbnails;
+using FosterRoster.Features.Vaccinations;
+using FosterRoster.Features.Weights;
 using Microsoft.AspNetCore.DataProtection.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore;
+
+namespace FosterRoster.Data;
 
 public class FosterRosterDbContext(DbContextOptions<FosterRosterDbContext> options)
     : IdentityDbContext<

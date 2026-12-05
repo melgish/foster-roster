@@ -18,7 +18,13 @@
 @code {
     [Parameter] public RenderFragment? ChildContent { get; set; }
 
-    void Cancel() => DialogService.Close(false);
+    void Cancel()
+    {
+        DialogService.Close(false);
+    }
 
-    void Confirm() => DialogService.Close(true);
+    void Confirm()
+    {
+        DialogService.Close(true);
+    }
 }

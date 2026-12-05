@@ -23,11 +23,6 @@ public sealed class VaccinationFormDto : IIdBearer
     public int FelineId { get; set; }
 
     /// <summary>
-    ///     Unique identifier for the vaccination.
-    /// </summary>
-    public int Id { get; init; }
-
-    /// <summary>
     ///     Name of the vaccine manufacturer.
     /// </summary>
     public string ManufacturerName { get; set; } = string.Empty;
@@ -52,6 +47,11 @@ public sealed class VaccinationFormDto : IIdBearer
     ///     felines that it will be assigned to
     /// </summary>
     public List<int> FelineIds { get; set; } = [];
+
+    /// <summary>
+    ///     Unique identifier for the vaccination.
+    /// </summary>
+    public int Id { get; init; }
 }
 
 [UsedImplicitly]

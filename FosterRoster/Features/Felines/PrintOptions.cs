@@ -1,6 +1,6 @@
-﻿namespace FosterRoster.Features.Felines;
+﻿using FosterRoster.Features.Weights;
 
-using Weights;
+namespace FosterRoster.Features.Felines;
 
 public enum PrintSection
 {
@@ -42,11 +42,13 @@ public sealed class PrintOptions
         Console.WriteLine(Units);
         // The default is to print everything using lbs.
         // Just include the differences in the output.
-        var query = PrintSections
+        QueryString query = PrintSections
             .Except(SelectedPrintSections)
             .Aggregate(QueryString.Empty, (current, section) => current.Add(section.ToString(), "false"));
         if (SelectedPrintSections.Contains(PrintSection.Weights) && Units != WeightUnit.lbs)
+        {
             query = query.Add("Units", Units.ToString());
+        }
         return query.ToString();
     }
 }

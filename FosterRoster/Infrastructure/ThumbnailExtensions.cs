@@ -1,8 +1,8 @@
-namespace FosterRoster.Infrastructure;
-
-using Features.Thumbnails;
+using FosterRoster.Features.Thumbnails;
 using Microsoft.AspNetCore.Components.Forms;
 using System.Net.Mime;
+
+namespace FosterRoster.Infrastructure;
 
 public static class ThumbnailExtensions
 {
@@ -17,21 +17,19 @@ public static class ThumbnailExtensions
     /// <returns></returns>
     public static async Task<Thumbnail?> ToThumbnailAsync(this IBrowserFile? file, int felineId = 0)
     {
-        if (file is null) return null;
+        if (file is null)
+        {
+            return null;
+        }
         // Request a resized image as a PNG
-        var image = await file.RequestImageFileAsync(MediaTypeNames.Image.Png, 256, 256);
+        IBrowserFile image = await file.RequestImageFileAsync(MediaTypeNames.Image.Png, 256, 256);
 
         // Copy the image data into a byte array
-        using var memory = new MemoryStream();
-        await using var stream = image.OpenReadStream();
+        using MemoryStream memory = new();
+        await using Stream stream = image.OpenReadStream();
         await stream.CopyToAsync(memory);
 
-        return new Thumbnail
-        {
-            FelineId = felineId,
-            ImageData = memory.ToArray(),
-            ContentType = image.ContentType
-        };
+        return new Thumbnail { FelineId = felineId, ImageData = memory.ToArray(), ContentType = image.ContentType };
     }
 
     public static string GetUrl(int felineId, uint? version)

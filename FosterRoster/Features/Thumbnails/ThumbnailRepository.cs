@@ -1,15 +1,17 @@
+using FosterRoster.Data;
+using FosterRoster.Features.Felines;
+
 namespace FosterRoster.Features.Thumbnails;
 
 public sealed class ThumbnailRepository(
-    IDbContextFactory<Data.FosterRosterDbContext> contextFactory
+    IDbContextFactory<FosterRosterDbContext> contextFactory
 ) : IRepository
 {
-    public sealed record ThumbnailData(byte[] ImageData, string ContentType);
 
     public async Task<Result<ThumbnailData>> GetThumbnailAsync(int felineId)
     {
-        await using var context = await contextFactory.CreateDbContextAsync();
-        var thumbnail = await context
+        await using FosterRosterDbContext context = await contextFactory.CreateDbContextAsync();
+        ThumbnailData? thumbnail = await context
             .Thumbnails
             .AsNoTracking()
             .Where(t => t.FelineId == felineId)
@@ -19,13 +21,6 @@ public sealed class ThumbnailRepository(
     }
 
     /// <summary>
-    ///     Response for SetThumbnailAsync method.
-    /// </summary>
-    /// <param name="FelineId">ID of feline with updated thumbnail.</param>
-    /// <param name="Version">Updated row version for the thumbnail.</param>
-    public sealed record SetThumbnailResponse([UsedImplicitly] int FelineId, uint Version);
-
-    /// <summary>
     ///     Sets the thumbnail for a feline.
     /// </summary>
     /// <param name="felineId">ID of feline to change</param>
@@ -33,13 +28,16 @@ public sealed class ThumbnailRepository(
     /// <returns>A Result with Feline if updated, or errors on failure.</returns>
     public async Task<Result<SetThumbnailResponse>> SetThumbnailAsync(int felineId, Thumbnail thumbnail)
     {
-        await using var context = await contextFactory.CreateDbContextAsync();
+        await using FosterRosterDbContext context = await contextFactory.CreateDbContextAsync();
         // Make sure that the feline associated with this thumbnail exists.
-        var feline = await context
+        Feline? feline = await context
             .Felines
             .Include(f => f.Thumbnail)
             .SingleOrDefaultAsync(e => e.Id == felineId);
-        if (feline == null) return Result.Fail(new NotFoundError());
+        if (feline == null)
+        {
+            return Result.Fail(new NotFoundError());
+        }
 
         feline.Thumbnail ??= new Thumbnail { FelineId = feline.Id };
         feline.Thumbnail.ImageData = thumbnail.ImageData;
@@ -49,4 +47,13 @@ public sealed class ThumbnailRepository(
 
         return Result.Ok(new SetThumbnailResponse(felineId, feline.Thumbnail.Version));
     }
+
+    public sealed record ThumbnailData(byte[] ImageData, string ContentType);
+
+    /// <summary>
+    ///     Response for SetThumbnailAsync method.
+    /// </summary>
+    /// <param name="FelineId">ID of feline with updated thumbnail.</param>
+    /// <param name="Version">Updated row version for the thumbnail.</param>
+    public sealed record SetThumbnailResponse([UsedImplicitly] int FelineId, uint Version);
 }

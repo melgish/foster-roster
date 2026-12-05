@@ -1,7 +1,6 @@
 ﻿@using FosterRoster.Features.Account.Shared
 @using FosterRoster.Shared.Layout
-
-<Router AppAssembly="typeof(Program).Assembly">
+<Router AppAssembly="typeof(Program).Assembly" NotFoundPage="typeof(NotFoundPage)">
     <Found Context="routeData">
         <AuthorizeRouteView RouteData="routeData" DefaultLayout="@typeof(MainLayout)">
             <NotAuthorized>
@@ -10,9 +9,4 @@
         </AuthorizeRouteView>
         <FocusOnNavigate RouteData="routeData" Selector="h1"/>
     </Found>
-    <NotFound>
-        <LayoutView Layout="@typeof(MainLayout)">
-            <h1>Not Found</h1>
-        </LayoutView>
-    </NotFound>
 </Router>

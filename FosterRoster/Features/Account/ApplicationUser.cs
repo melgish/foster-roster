@@ -15,7 +15,7 @@ public sealed class ApplicationUser : IdentityUser<int>, IIdBearer
 }
 
 /// <summary>
-///     Database configuration for the <see cref="ApplicationUser"/> entity.
+///     Database configuration for the <see cref="ApplicationUser" /> entity.
 /// </summary>
 [UsedImplicitly]
 public class ApplicationUserConfiguration : IEntityTypeConfiguration<ApplicationUser>
@@ -36,10 +36,10 @@ public class ApplicationUserConfiguration : IEntityTypeConfiguration<Application
             .HasMany(e => e.Fosterers)
             .WithMany()
             .UsingEntity<Dictionary<string, object>>(
-                "UserFosterers",
-                j => j.HasOne<Fosterer>().WithMany().HasForeignKey("FostererId"),
-                j => j.HasOne<ApplicationUser>().WithMany().HasForeignKey("UserId"),
-                j => j.HasKey("UserId", "FostererId")
+            "UserFosterers",
+            j => j.HasOne<Fosterer>().WithMany().HasForeignKey("FostererId"),
+            j => j.HasOne<ApplicationUser>().WithMany().HasForeignKey("UserId"),
+            j => j.HasKey("UserId", "FostererId")
             );
     }
 }

@@ -86,13 +86,16 @@
     [Parameter]
     public string Icon { get; set; } = "camera_alt";
 
-    private string GetButtonSize() => Size switch
+    private string GetButtonSize()
     {
-        ButtonSize.Medium => "md",
-        ButtonSize.Large => "lg",
-        ButtonSize.Small => "sm",
-        _ => "xs"
-    };
+        return Size switch
+        {
+            ButtonSize.Medium => "md",
+            ButtonSize.Large => "lg",
+            ButtonSize.Small => "sm",
+            _ => "xs"
+        };
+    }
 
     private string GetComponentCssClass()
     {

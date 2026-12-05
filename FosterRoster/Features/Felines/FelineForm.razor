@@ -1,6 +1,6 @@
-@inject DialogService DialogService
 @using FosterRoster.Features.Fosterers
 @using FosterRoster.Features.Sources
+@inject DialogService DialogService
 
 @if (_model is null)
 {
@@ -84,38 +84,38 @@ else
             </AppFormRow>
             @if (!ReadOnly)
             {
-            <AppFormFooter>
-                <AppBusyCircle IsBusy="_isSaving"/>
-                @if (Feline.IsExisting)
-                {
-                    @if (_model.IsInactive)
+                <AppFormFooter>
+                    <AppBusyCircle IsBusy="_isSaving"/>
+                    @if (Feline.IsExisting)
                     {
-                        <AppLocalDateTimeWithAgo Value="_model.InactivatedAtUtc" Label="Inactive since"/>
-                        <AppFormButton
-                            ButtonStyle="ButtonStyle.Info"
-                            Click="@ActivateAsync"
-                            Disabled="@(_isSaving || !_model.IsInactive)"
-                            Text="Activate"/>
-                    }
-                    else
-                    {
-                        <AppFormButton
-                            ButtonStyle="ButtonStyle.Info"
-                            Click="@InactivateAsync"
-                            Disabled="@(_isSaving || _model.IsInactive)"
-                            Text="Inactivate"/>
-                    }
+                        @if (_model.IsInactive)
+                        {
+                            <AppLocalDateTimeWithAgo Value="_model.InactivatedAtUtc" Label="Inactive since"/>
+                            <AppFormButton
+                                ButtonStyle="ButtonStyle.Info"
+                                Click="@ActivateAsync"
+                                Disabled="@(_isSaving || !_model.IsInactive)"
+                                Text="Activate"/>
+                        }
+                        else
+                        {
+                            <AppFormButton
+                                ButtonStyle="ButtonStyle.Info"
+                                Click="@InactivateAsync"
+                                Disabled="@(_isSaving || _model.IsInactive)"
+                                Text="Inactivate"/>
+                        }
 
-                    <AppFormButton
-                        ButtonStyle="ButtonStyle.Secondary"
-                        Click="@PrintAsync"
-                        Disabled="_isSaving"
-                        Text="Print"/>
-                    <AppFormDeleteButton Click="DeleteAsync" Disabled="@IsDisabled"/>
-                }
-                <AppFormSaveButton Disabled="@(_isSaving || _model.IsInactive)"/>
-                <AppFormResetButton Click="ResetAsync" Disabled="@IsDisabled"/>
-            </AppFormFooter>
+                        <AppFormButton
+                            ButtonStyle="ButtonStyle.Secondary"
+                            Click="@PrintAsync"
+                            Disabled="_isSaving"
+                            Text="Print"/>
+                        <AppFormDeleteButton Click="DeleteAsync" Disabled="@IsDisabled"/>
+                    }
+                    <AppFormSaveButton Disabled="@(_isSaving || _model.IsInactive)"/>
+                    <AppFormResetButton Click="ResetAsync" Disabled="@IsDisabled"/>
+                </AppFormFooter>
             }
         </RadzenStack>
     </EditForm>
@@ -140,7 +140,7 @@ else
         EventCallback<DateTimeOffset>.Empty;
 
     [Parameter] public EventCallback<FelineFormDto> OnSave { get; set; } = EventCallback<FelineFormDto>.Empty;
-    
+
     [Parameter] public bool ReadOnly { get; set; }
 
     private bool IsDisabled => ReadOnly || _isSaving || _model is null || _model.IsInactive;
@@ -158,7 +158,10 @@ else
     /// <summary>
     ///     Reset any time the parent Feline is updated.
     /// </summary>
-    protected override async Task OnParametersSetAsync() => await ResetAsync();
+    protected override async Task OnParametersSetAsync()
+    {
+        await ResetAsync();
+    }
 
     /// <summary>
     ///     Deletes the current cat.
@@ -178,9 +181,9 @@ else
     /// </summary>
     private async Task InactivateAsync()
     {
-        var parameters = new Dictionary<string, object>
+        var parameters = new Dictionary<string, object?>
         {
-            { nameof(ConfirmInactivateFeline.Feline), _model! }
+            { nameof(ConfirmInactivateFeline.Feline), _model }
         };
 
         DateTimeOffset? result = await DialogService
@@ -200,9 +203,9 @@ else
 
     private async Task PrintAsync()
     {
-        var parameters = new Dictionary<string, object>
+        var parameters = new Dictionary<string, object?>
         {
-            { nameof(PrintOptionsDialog.FelineId), _model!.Id }
+            { nameof(PrintOptionsDialog.FelineId), _model?.Id }
         };
 
         await DialogService.OpenAsync<PrintOptionsDialog>("Print Settings", parameters);

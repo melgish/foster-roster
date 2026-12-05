@@ -131,8 +131,8 @@
         else if (result.RequiresTwoFactor)
         {
             RedirectManager.RedirectTo(
-                "Account/LoginWith2fa",
-                new Dictionary<string, object?> { ["returnUrl"] = ReturnUrl, ["rememberMe"] = Input.RememberMe });
+            "Account/LoginWith2fa",
+            new Dictionary<string, object?> { ["returnUrl"] = ReturnUrl, ["rememberMe"] = Input.RememberMe });
         }
         else if (result.IsLockedOut)
         {
@@ -145,8 +145,7 @@
         }
     }
 
-    private sealed class InputModel
-    {
+    private sealed class InputModel {
         [Required] [EmailAddress] public string Email { get; set; } = "";
 
         [Required]

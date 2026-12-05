@@ -1,13 +1,15 @@
 ﻿@page "/felines/{FelineId:int}/print"
-@using Features.Comments
-@using Features.Microchips
-@using Features.Thumbnails
-@using Features.Vaccinations
-@using Features.Weights
+@using FosterRoster.Data
+@using FosterRoster.Features.Comments
+@using FosterRoster.Features.Microchips
+@using FosterRoster.Features.Thumbnails
+@using FosterRoster.Features.Vaccinations
+@using FosterRoster.Features.Weights
+@using FosterRoster.Shared.Layout
 
-@layout Shared.Layout.PrintLayout
+@layout PrintLayout
 @attribute [ExcludeFromInteractiveRouting]
-@inject Data.FosterRosterDbContext DbContext
+@inject FosterRosterDbContext DbContext
 @inject NavigationManager NavigationManager
 @inject TimeProvider TimeProvider
 @rendermode InteractiveServer
@@ -113,9 +115,7 @@
             {
                 <tr>
                     <td>@comment.TimeStamp.FormatLocalTime(TimeProvider)</td>
-                    <td>
-                        <RadzenHtml>@(new MarkupString(comment.Text))</RadzenHtml>
-                    </td>
+                    <td>@(new MarkupString(comment.Text))</td>
                 </tr>
             }
             </tbody>
@@ -143,7 +143,7 @@
             </tbody>
         </table>
     }
-    
+
     @if (ShowVaccinations.GetValueOrDefault(_vaccinations.Count > 0))
     {
         <table class="vaccinations">
@@ -213,7 +213,7 @@
     /// </summary>
     [SupplyParameterFromQuery(Name = "vitals")]
     private bool? ShowVitals { get; set; }
-    
+
     [SupplyParameterFromQuery(Name = "vaccinations")]
     private bool? ShowVaccinations { get; set; }
 
@@ -269,7 +269,7 @@
             .Where(c => c.FelineId == FelineId)
             .OrderByDescending(c => c.TimeStamp)
             .ToListAsync();
-        
+
         _vaccinations = await DbContext
             .Vaccinations
             .AsNoTracking()
@@ -277,7 +277,7 @@
             .OrderByDescending(v => v.VaccinationDate)
             .ThenBy(v => v.VaccineName)
             .ToListAsync();
-        
+
         _microchip = await DbContext
             .Microchips
             .AsNoTracking()

@@ -1,7 +1,6 @@
-namespace FosterRoster.Features.Thumbnails;
-
-using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+
+namespace FosterRoster.Features.Thumbnails;
 
 /// <summary>
 ///     A database entity for storing thumbnail images associated with felines.
@@ -31,7 +30,7 @@ public sealed class Thumbnail
 }
 
 /// <summary>
-///     Database configuration for the <see cref="Thumbnail"/> entity.
+///     Database configuration for the <see cref="Thumbnail" /> entity.
 /// </summary>
 internal class ThumbnailConfiguration : IEntityTypeConfiguration<Thumbnail>
 {

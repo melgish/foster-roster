@@ -1,6 +1,6 @@
-﻿namespace FosterRoster.Features.Users;
+﻿using FosterRoster.Features.Account;
 
-using Account;
+namespace FosterRoster.Features.Users;
 
 public static class Queries
 {

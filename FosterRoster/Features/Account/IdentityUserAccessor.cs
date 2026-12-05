@@ -1,6 +1,6 @@
-﻿namespace FosterRoster.Features.Account;
+﻿using Microsoft.AspNetCore.Identity;
 
-using Microsoft.AspNetCore.Identity;
+namespace FosterRoster.Features.Account;
 
 internal sealed class IdentityUserAccessor(
     UserManager<ApplicationUser> userManager,
@@ -9,10 +9,12 @@ internal sealed class IdentityUserAccessor(
 {
     public async Task<ApplicationUser?> GetRequiredUserAsync(HttpContext context)
     {
-        var user = await userManager.GetUserAsync(context.User);
+        ApplicationUser? user = await userManager.GetUserAsync(context.User);
         if (user is null)
+        {
             redirectManager.RedirectToWithStatus("Account/InvalidUser",
-                $"Error: Unable to load user with ID '{userManager.GetUserId(context.User)}'.", context);
+            $"Error: Unable to load user with ID '{userManager.GetUserId(context.User)}'.", context);
+        }
         return user;
     }
 }

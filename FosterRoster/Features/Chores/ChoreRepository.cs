@@ -16,13 +16,7 @@ public sealed class ChoreRepository(
     {
         await using FosterRosterDbContext db = await factory.CreateDbContextAsync();
         db.Chores.AddRange(model.FelineIds
-            .Select(felineId => new Chore
-            {
-                Description = model.Description.TrimToNull(),
-                DueDate = model.DueDate?.UtcDateTime,
-                FelineId = felineId.ZeroToNull(),
-                Name = model.Name.TrimToNull()
-            }));
+            .Select(felineId => new Chore { Description = model.Description.TrimToNull(), DueDate = model.DueDate?.UtcDateTime, FelineId = felineId.ZeroToNull(), Name = model.Name.TrimToNull() }));
         await db.SaveChangesAsync();
         return Result.Ok(IdOnly.Zero);
     }

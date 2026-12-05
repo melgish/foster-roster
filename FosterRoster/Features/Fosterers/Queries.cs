@@ -24,13 +24,7 @@ public static class Queries
         /// </summary>
         /// <returns></returns>
         public IQueryable<FostererGridDto> SelectToGridDto()
-            => query.Select(fosterer => new FostererGridDto
-            {
-                Email = fosterer.Email ?? string.Empty,
-                Id = fosterer.Id,
-                Name = fosterer.Name,
-                Phone = fosterer.Phone ?? string.Empty
-            });
+            => query.Select(fosterer => new FostererGridDto { Email = fosterer.Email ?? string.Empty, Id = fosterer.Id, Name = fosterer.Name, Phone = fosterer.Phone ?? string.Empty });
 
         /// <summary>
         ///     Map fosterer entities to model for select list.

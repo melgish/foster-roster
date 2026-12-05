@@ -1,6 +1,6 @@
-﻿namespace FosterRoster.Features.Dashboard;
+﻿using FosterRoster.Features.Felines;
 
-using Felines;
+namespace FosterRoster.Features.Dashboard;
 
 public sealed record FelineCardDto
 {

@@ -18,7 +18,9 @@
                 <AppFormRow>
                     <AppFormColumn>
                         <AppTextBox @bind-Value="_model.Name" Text="Name">
-                            <Helper><AppRequired/></Helper>
+                            <Helper>
+                                <AppRequired/>
+                            </Helper>
                         </AppTextBox>
                     </AppFormColumn>
                     <AppFormColumn>
@@ -76,7 +78,7 @@
             PagerHorizontalAlign="HorizontalAlign.Center"
             PagerPosition="PagerPosition.Top"
             PageSize="20"
-            PageSizeOptions="@( [10, 20, 50, 100])"
+            PageSizeOptions="@([10, 20, 50, 100])"
             PagingSummaryFormat="Showing {0} to {1} of {2}"
             ShowPagingSummary="true">
             <HeaderTemplate>
@@ -127,9 +129,9 @@
         => _model.ContactMethod != ContactMethod.Email
             ? null
             : @<AppRequired/>;
-    
+
     /// <summary>
-    /// Delete the fosterer currently being edited.
+    ///     Delete the fosterer currently being edited.
     /// </summary>
     private async Task DeleteAsync()
     {

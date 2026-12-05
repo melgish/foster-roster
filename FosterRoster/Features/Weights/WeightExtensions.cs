@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace FosterRoster.Features.Weights;
 
 public static class WeightExtensions
@@ -52,7 +54,7 @@ public static class WeightExtensions
         public string Format(WeightUnit from, WeightUnit to)
         {
             value = value.Convert(from, to);
-            var format = to switch
+            string format = to switch
             {
                 WeightUnit.g => "N0",
                 WeightUnit.kg => "N2",
@@ -60,7 +62,7 @@ public static class WeightExtensions
                 WeightUnit.lbs => "N2",
                 _ => throw InvalidUnit(to)
             };
-            return $"{value.ToString(format)} {to}";
+            return $"{value.ToString(format, CultureInfo.CurrentCulture)} {to}";
         }
     }
 }

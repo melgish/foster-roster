@@ -2,9 +2,9 @@ namespace FosterRoster.Shared.Models;
 
 public abstract record UserFelines
 {
-    public abstract bool Has(int felineId);
     public static readonly UserFelines None = new UserFelinesNone();
     public static readonly UserFelines All = new UserFelinesAll();
+    public abstract bool Has(int felineId);
     public static UserFelines Some(HashSet<int> felineIds) => new UserFelinesSome(felineIds);
 }
 

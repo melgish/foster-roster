@@ -49,12 +49,7 @@ public static class Queries
                 SterilizationDate = entity.SterilizationDate,
                 Thumbnail = entity.Thumbnail == null
                     ? null
-                    : new Thumbnail
-                    {
-                        FelineId = entity.Thumbnail.FelineId,
-                        ContentType = entity.Thumbnail.ContentType,
-                        Version = entity.Thumbnail.Version
-                    },
+                    : new Thumbnail { FelineId = entity.Thumbnail.FelineId, ContentType = entity.Thumbnail.ContentType, Version = entity.Thumbnail.Version },
                 Weaned = entity.Weaned
             }).AsSplitQuery();
     }

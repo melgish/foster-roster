@@ -37,7 +37,7 @@ public sealed class Microchip : IIdBearer
 }
 
 /// <summary>
-///     Database configuration for <see cref="Microchip"/> entity.
+///     Database configuration for <see cref="Microchip" /> entity.
 /// </summary>
 internal sealed class MicrochipConfig : IEntityTypeConfiguration<Microchip>
 {

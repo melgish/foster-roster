@@ -20,7 +20,13 @@
 
     [Parameter] public string Names { get; set; } = string.Empty;
 
-    void Cancel() => DialogService.Close(false);
+    void Cancel()
+    {
+        DialogService.Close(false);
+    }
 
-    void Confirm() => DialogService.Close(true);
+    void Confirm()
+    {
+        DialogService.Close(true);
+    }
 }

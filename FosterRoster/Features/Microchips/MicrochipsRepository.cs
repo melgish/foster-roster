@@ -1,6 +1,7 @@
-namespace FosterRoster.Features.Microchips;
+using FosterRoster.Data;
+using Microsoft.EntityFrameworkCore.ChangeTracking;
 
-using Data;
+namespace FosterRoster.Features.Microchips;
 
 public sealed class MicrochipsRepository(
     IDbContextFactory<FosterRosterDbContext> dbContextFactory
@@ -13,14 +14,8 @@ public sealed class MicrochipsRepository(
     /// <returns></returns>
     public async Task<Result<IdOnlyDto>> AddAsync(MicrochipFormDto dto)
     {
-        await using var db = await dbContextFactory.CreateDbContextAsync();
-        var entry = db.Microchips.Add(new Microchip
-        {
-            Brand = dto.Brand.Trim(),
-            Code = dto.Code.Trim(),
-            Comment = dto.Comment.TrimToNull(),
-            FelineId = dto.FelineId
-        });
+        await using FosterRosterDbContext db = await dbContextFactory.CreateDbContextAsync();
+        EntityEntry<Microchip> entry = db.Microchips.Add(new Microchip { Brand = dto.Brand.Trim(), Code = dto.Code.Trim(), Comment = dto.Comment.TrimToNull(), FelineId = dto.FelineId });
         await db.SaveChangesAsync();
         return Result.Ok(entry.Entity.ToIdOnly());
     }
@@ -32,16 +27,16 @@ public sealed class MicrochipsRepository(
     /// <returns>A Result instance indicating success or failure.</returns>
     public async Task<Result> DeleteByKeyAsync(int microchipId)
     {
-        await using var db = await dbContextFactory.CreateDbContextAsync();
+        await using FosterRosterDbContext db = await dbContextFactory.CreateDbContextAsync();
         return await db
                 .Microchips
                 .Where(e => e.Id == microchipId)
                 .ExecuteDeleteAsync() switch
-        {
-            0 => Result.Fail(new NotFoundError()),
-            1 => Result.Ok(),
-            _ => Result.Fail(new MultipleChangesError())
-        };
+            {
+                0 => Result.Fail(new NotFoundError()),
+                1 => Result.Ok(),
+                _ => Result.Fail(new MultipleChangesError())
+            };
     }
 
     /// <summary>
@@ -51,8 +46,8 @@ public sealed class MicrochipsRepository(
     /// <returns>Result with Vaccinations if successful, or Errors on failure.</returns>
     public async Task<Result<MicrochipFormDto>> GetByFelineIdAsync(int felineId)
     {
-        await using var db = await dbContextFactory.CreateDbContextAsync();
-        var model = await db
+        await using FosterRosterDbContext db = await dbContextFactory.CreateDbContextAsync();
+        MicrochipFormDto? model = await db
             .Microchips
             .SelectToFormDto()
             .FirstOrDefaultAsync(e => e.FelineId == felineId);
@@ -67,11 +62,13 @@ public sealed class MicrochipsRepository(
     /// <returns>Result with updated Vaccinations if found, or Errors on failure.</returns>
     public async Task<Result<IdOnlyDto>> UpdateAsync(int microchipId, MicrochipFormDto dto)
     {
-        await using var db = await dbContextFactory.CreateDbContextAsync();
+        await using FosterRosterDbContext db = await dbContextFactory.CreateDbContextAsync();
 
-        var existing = await db.Microchips.FindAsync(microchipId);
+        Microchip? existing = await db.Microchips.FindAsync(microchipId);
         if (existing is null)
+        {
             return Result.Fail(new NotFoundError());
+        }
 
         existing.Brand = dto.Brand.Trim();
         existing.Code = dto.Code.Trim();

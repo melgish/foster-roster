@@ -1,6 +1,6 @@
-namespace FosterRoster.Features.Felines;
-
 using System.ComponentModel.DataAnnotations;
+
+namespace FosterRoster.Features.Felines;
 
 public enum Category
 {

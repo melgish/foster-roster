@@ -11,13 +11,7 @@ public sealed class WeightFromDto
     public WeightUnit Units { get; set; } = WeightUnit.g;
 
     public Weight ToWeight() =>
-        new()
-        {
-            FelineId = FelineId,
-            Value = Value,
-            DateTime = DateTime.GetValueOrDefault().UtcDateTime,
-            Units = Units
-        };
+        new() { FelineId = FelineId, Value = Value, DateTime = DateTime.GetValueOrDefault().UtcDateTime, Units = Units };
 }
 
 /// <summary>

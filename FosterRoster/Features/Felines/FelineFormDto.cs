@@ -1,7 +1,7 @@
-namespace FosterRoster.Features.Felines;
+using FosterRoster.Features.Comments;
+using FosterRoster.Features.Thumbnails;
 
-using Comments;
-using Thumbnails;
+namespace FosterRoster.Features.Felines;
 
 /// <summary>
 ///     Form data for creating or updating a <see cref="Feline" />.
@@ -15,7 +15,6 @@ public sealed class FelineFormDto : IIdBearer
     public ICollection<CommentFormDto> Comments { get; set; } = [];
     public int FostererId { get; set; }
     public Gender Gender { get; set; }
-    public int Id { get; init; }
     public int? IntakeAgeInWeeks { get; set; }
     public bool IsInactive { get; init; }
     public DateTimeOffset? InactivatedAtUtc { get; init; }
@@ -25,6 +24,7 @@ public sealed class FelineFormDto : IIdBearer
     public int SourceId { get; set; }
     public Thumbnail? Thumbnail { get; set; }
     public Weaned Weaned { get; set; }
+    public int Id { get; init; }
 }
 
 /// <summary>

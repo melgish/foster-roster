@@ -23,8 +23,11 @@
         }
     }
 
-    private string GetCssClass() => DisplayMessage.StartsWith("Error")
-        ? "status-message danger"
-        : "status-message success";
+    private string GetCssClass()
+    {
+        return DisplayMessage.StartsWith("Error")
+            ? "status-message danger"
+            : "status-message success";
+    }
 
 }

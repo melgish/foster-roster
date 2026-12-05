@@ -1,19 +1,14 @@
-﻿namespace FosterRoster.Infrastructure;
+﻿using Radzen;
+using System.Linq.Dynamic.Core;
+
+namespace FosterRoster.Infrastructure;
 
 // Don't allow Dynamic to cover up EF Core's IQueryable
-using Radzen;
-using static Radzen.NotificationSeverity;
-using Dynamic = System.Linq.Dynamic.Core.DynamicExtensions;
+using static NotificationSeverity;
+using Dynamic=DynamicExtensions;
 
 public static class RadzenExtensions
 {
-    /// <summary>
-    ///     Return value of ToGridResultsAsync
-    /// </summary>
-    /// <param name="Items"></param>
-    /// <param name="Count"></param>
-    /// <typeparam name="TEntity"></typeparam>
-    public sealed record GridResults<TEntity>(List<TEntity> Items, int Count) where TEntity : class;
 
     /// <param name="queryable"></param>
     /// <typeparam name="TEntity"></typeparam>
@@ -25,7 +20,7 @@ public static class RadzenExtensions
         /// <param name="args"></param>
         /// <returns></returns>
         private IQueryable<TEntity> Where(LoadDataArgs args)
-            => string.IsNullOrWhiteSpace(args.Filter) ? queryable : Dynamic.Where(queryable, args.Filter);
+            => string.IsNullOrWhiteSpace(args.Filter) ? queryable : queryable.Where(args.Filter);
 
         /// <summary>
         ///     Applies Radzen Grid paging to a queryable.
@@ -52,7 +47,7 @@ public static class RadzenExtensions
         private IQueryable<TEntity> OrderBy(LoadDataArgs args,
             string? defaultOrderBy = null)
             => (string.IsNullOrWhiteSpace(args.OrderBy) ? defaultOrderBy : args.OrderBy)
-                is { } orderBy
+                is {} orderBy
                     ? Dynamic.OrderBy(queryable, orderBy)
                     : queryable;
 
@@ -67,8 +62,8 @@ public static class RadzenExtensions
         )
         {
             queryable = queryable.Where(args);
-            var count = await queryable.CountAsync();
-            var data = await queryable.OrderBy(args, defaultOrderBy).Skip(args).Take(args).ToListAsync();
+            int count = await queryable.CountAsync();
+            List<TEntity> data = await queryable.OrderBy(args, defaultOrderBy).Skip(args).Take(args).ToListAsync();
             return new GridResults<TEntity>(data, count);
         }
     }
@@ -86,9 +81,9 @@ public static class RadzenExtensions
             string name)
             where TComponent : ComponentBase, IConfirmDelete
             => entityId != 0 && Convert.ToBoolean(
-                await dialogService.OpenAsync<TComponent>(
-                    "Confirm Delete",
-                    new Dictionary<string, object> { ["Name"] = name })
+            await dialogService.OpenAsync<TComponent>(
+            "Confirm Delete",
+            new Dictionary<string, object?> { ["Name"] = name })
             );
     }
 
@@ -131,4 +126,12 @@ public static class RadzenExtensions
             return false;
         }
     }
+
+    /// <summary>
+    ///     Return value of ToGridResultsAsync
+    /// </summary>
+    /// <param name="Items"></param>
+    /// <param name="Count"></param>
+    /// <typeparam name="TEntity"></typeparam>
+    public sealed record GridResults<TEntity>(List<TEntity> Items, int Count) where TEntity : class;
 }

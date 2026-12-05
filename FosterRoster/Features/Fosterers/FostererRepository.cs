@@ -1,7 +1,10 @@
+using FosterRoster.Data;
+using Microsoft.EntityFrameworkCore.ChangeTracking;
+
 namespace FosterRoster.Features.Fosterers;
 
 public sealed class FostererRepository(
-    IDbContextFactory<Data.FosterRosterDbContext> dbContextFactory
+    IDbContextFactory<FosterRosterDbContext> dbContextFactory
 ) : IRepository
 {
     /// <summary>
@@ -11,8 +14,8 @@ public sealed class FostererRepository(
     /// <returns>Result with Fosterer after add, or Errors on failure.</returns>
     public async Task<Result<IdOnlyDto>> AddAsync(FostererFormDto model)
     {
-        await using var db = await dbContextFactory.CreateDbContextAsync();
-        var entry = db.Fosterers.Add(new Fosterer
+        await using FosterRosterDbContext db = await dbContextFactory.CreateDbContextAsync();
+        EntityEntry<Fosterer> entry = db.Fosterers.Add(new Fosterer
         {
             Address = model.Address,
             ContactMethod = model.ContactMethod,
@@ -38,16 +41,16 @@ public sealed class FostererRepository(
     /// <returns>A Result instance indicating success or failure.</returns>
     public async Task<Result> DeleteByKeyAsync(int fostererId)
     {
-        await using var db = await dbContextFactory.CreateDbContextAsync();
+        await using FosterRosterDbContext db = await dbContextFactory.CreateDbContextAsync();
         return await db
                 .Fosterers
                 .Where(e => e.Id == fostererId)
                 .ExecuteDeleteAsync() switch
-        {
-            0 => Result.Fail(new NotFoundError()),
-            1 => Result.Ok(),
-            _ => Result.Fail(new MultipleChangesError())
-        };
+            {
+                0 => Result.Fail(new NotFoundError()),
+                1 => Result.Ok(),
+                _ => Result.Fail(new MultipleChangesError())
+            };
     }
 
     /// <summary>
@@ -57,8 +60,8 @@ public sealed class FostererRepository(
     /// <returns>Result with Fosterer if successful, or Errors on failure.</returns>
     public async Task<Result<FostererFormDto>> GetByKeyAsync(int fostererId)
     {
-        await using var db = await dbContextFactory.CreateDbContextAsync();
-        var dto = await db
+        await using FosterRosterDbContext db = await dbContextFactory.CreateDbContextAsync();
+        FostererFormDto? dto = await db
             .Fosterers
             .SelectToFormDto()
             .FirstOrDefaultAsync(e => e.Id == fostererId);
@@ -73,9 +76,12 @@ public sealed class FostererRepository(
     /// <returns>Result with updated Fosterer if found, or Errors on failure.</returns>
     public async Task<Result<IdOnlyDto>> UpdateAsync(int fostererId, FostererFormDto model)
     {
-        await using var db = await dbContextFactory.CreateDbContextAsync();
-        var existing = await db.Fosterers.FindAsync(fostererId);
-        if (existing == null) return Result.Fail(new NotFoundError());
+        await using FosterRosterDbContext db = await dbContextFactory.CreateDbContextAsync();
+        Fosterer? existing = await db.Fosterers.FindAsync(fostererId);
+        if (existing == null)
+        {
+            return Result.Fail(new NotFoundError());
+        }
 
         existing.Address = model.Address.TrimToNull();
         existing.ContactMethod = model.ContactMethod;

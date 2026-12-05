@@ -1,18 +1,19 @@
-﻿namespace FosterRoster.Features.Account;
+﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
+
+namespace FosterRoster.Features.Account;
 
 #if EXTERNAL_LOGINS
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Http.Extensions;
 #endif
-using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Mvc;
 #if EXTERNAL_LOGINS
 using Microsoft.Extensions.Primitives;
 using Pages;
 using Pages.Manage;
 #endif
-using System.Security.Claims;
 #if EXTERNAL_LOGINS
 using System.Text.Json;
 #endif
@@ -26,7 +27,7 @@ internal static class IdentityComponentsEndpointRouteBuilderExtensions
     {
         ArgumentNullException.ThrowIfNull(endpoints);
 
-        var accountGroup = endpoints.MapGroup("/Account");
+        RouteGroupBuilder accountGroup = endpoints.MapGroup("/Account");
 
         accountGroup.MapPost("/Logout", async (
             ClaimsPrincipal _,
@@ -39,7 +40,7 @@ internal static class IdentityComponentsEndpointRouteBuilderExtensions
             return TypedResults.Redirect("/");
         });
 
-#if EXTERNAL_LOGINS        
+#if EXTERNAL_LOGINS
         accountGroup.MapPost("/PerformExternalLogin", (
             HttpContext context,
             [FromServices] SignInManager<ApplicationUser> signInManager,

@@ -1,12 +1,11 @@
 @page "/felines/{FelineId:int}"
-@attribute [AllowAnonymous]
-@rendermode @(new InteractiveServerRenderMode(false))
-
-@using FosterRoster.Features.Comments
 @using FosterRoster.Features.Chores
+@using FosterRoster.Features.Comments
 @using FosterRoster.Features.Microchips
 @using FosterRoster.Features.Vaccinations
 @using FosterRoster.Features.Weights
+@attribute [AllowAnonymous]
+@rendermode @(new InteractiveServerRenderMode(false))
 
 @inject CommentRepository CommentRepository
 @inject DialogService DialogService
@@ -23,18 +22,18 @@ else
 {
     <RadzenStack>
         <AppFormPanel>
-        <AuthorizeView Roles="Admin,User">
-            <Authorized>
-                <FelineForm Feline="@_feline"
-                            OnActivate="OnActivateAsync"
-                            OnDelete="DeleteFelineAsync"
-                            OnInactivate="OnInactivateAsync"
-                            OnSave="SaveFelineAsync"/>
-            </Authorized>
-            <NotAuthorized>
-                <FelineForm Feline="@_feline" ReadOnly="true"/>
-            </NotAuthorized>
-        </AuthorizeView>
+            <AuthorizeView Roles="Admin,User">
+                <Authorized>
+                    <FelineForm Feline="@_feline"
+                                OnActivate="OnActivateAsync"
+                                OnDelete="DeleteFelineAsync"
+                                OnInactivate="OnInactivateAsync"
+                                OnSave="SaveFelineAsync"/>
+                </Authorized>
+                <NotAuthorized>
+                    <FelineForm Feline="@_feline" ReadOnly="true"/>
+                </NotAuthorized>
+            </AuthorizeView>
         </AppFormPanel>
         <AuthorizeView Roles="Admin,User">
             <RadzenPanel class="rz-p-0 rz-shadow-3">
@@ -56,13 +55,13 @@ else
                                 <ChoresTab FelineId="@FelineId" OnChoreLogged="RefreshAsync"/>
                             </RadzenTabsItem>
                             <RadzenTabsItem Icon="scale" Text="Weights">
-                                <WeightsTab FelineId="@FelineId" />
+                                <WeightsTab FelineId="@FelineId"/>
                             </RadzenTabsItem>
                             <RadzenTabsItem Icon="syringe" Text="Vaccinations">
-                                <VaccinationsTab FelineId="@FelineId" />
+                                <VaccinationsTab FelineId="@FelineId"/>
                             </RadzenTabsItem>
                             <RadzenTabsItem Icon="memory_alt" Text="Microchip">
-                                <MicrochipsTab FelineId="@FelineId" Name="@Name" />
+                                <MicrochipsTab FelineId="@FelineId" Name="@Name"/>
                             </RadzenTabsItem>
                         </Tabs>
                     </RadzenTabs>
@@ -131,7 +130,9 @@ else
     }
 
     private async Task<FelineFormDto?> LoadAsync()
-        => (await FelineRepository.GetByKeyAsync(FelineId)).ValueOrDefault;
+    {
+        return (await FelineRepository.GetByKeyAsync(FelineId)).ValueOrDefault;
+    }
 
     protected override async Task OnInitializedAsync()
     {
@@ -167,7 +168,10 @@ else
     /// <summary>
     ///     Refresh the page
     /// </summary>
-    private async Task RefreshAsync() => _feline = await LoadAsync();
+    private async Task RefreshAsync()
+    {
+        _feline = await LoadAsync();
+    }
 
     /// <summary>
     ///     Save event handler for the FelineForm

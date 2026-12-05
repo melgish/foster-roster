@@ -1,11 +1,11 @@
-namespace FosterRoster.Features.Thumbnails;
-
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.OutputCaching;
 
+namespace FosterRoster.Features.Thumbnails;
+
 [ApiController]
-[Route("thumbnails")]
+[Microsoft.AspNetCore.Mvc.Route("thumbnails")]
 public sealed class ThumbnailsController(
     ThumbnailRepository thumbnailRepository
 ) : ControllerBase
@@ -21,7 +21,7 @@ public sealed class ThumbnailsController(
     [ResponseCache(Duration = 60 * 60 * 24 * 7, VaryByQueryKeys = ["v"])]
     public async Task<IActionResult> GetThumbnailAsync(int felineId)
     {
-        var rs = await thumbnailRepository.GetThumbnailAsync(felineId);
+        Result<ThumbnailRepository.ThumbnailData> rs = await thumbnailRepository.GetThumbnailAsync(felineId);
         return rs.IsSuccess
             ? new FileContentResult(rs.Value.ImageData, rs.Value.ContentType)
             : NotFound();

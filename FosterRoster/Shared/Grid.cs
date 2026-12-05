@@ -1,6 +1,6 @@
-﻿namespace FosterRoster.Shared;
+﻿using Radzen;
 
-using Radzen;
+namespace FosterRoster.Shared;
 
 /// <summary>
 ///     A set of configurable defaults for Radzen Grids used within the application.
@@ -13,6 +13,6 @@ public static class Grid
     public const HorizontalAlign PagerHorizontalAlign = HorizontalAlign.Center;
     public const PagerPosition PagerPosition = Radzen.PagerPosition.Top;
     public const int PageSize = 20;
-    public static readonly int[] PageSizeOptions = [10, 20, 50, 100];
     public const string PagingSummaryFormat = "Showing {0} to {1} of {2}";
+    public static readonly int[] PageSizeOptions = [10, 20, 50, 100];
 }

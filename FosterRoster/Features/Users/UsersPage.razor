@@ -43,7 +43,8 @@
                         <AppPasswordBox @bind-Value="_model.Password" Helper="PasswordHelper" Text="Password"/>
                     </AppFormColumn>
                     <AppFormColumn>
-                        <AppPasswordBox @bind-Value="_model.ConfirmPassword" Helper="PasswordHelper" Text="Confirm Password"/>
+                        <AppPasswordBox @bind-Value="_model.ConfirmPassword" Helper="PasswordHelper"
+                                        Text="Confirm Password"/>
                     </AppFormColumn>
                     @if (UserId != 0)
                     {
@@ -91,7 +92,7 @@
             PagerHorizontalAlign="HorizontalAlign.Center"
             PagerPosition="PagerPosition.Top"
             PageSize="20"
-            PageSizeOptions="@( [10, 20, 50, 100])"
+            PageSizeOptions="@([10, 20, 50, 100])"
             PagingSummaryFormat="Showing {0} to {1} of {2}"
             ShowPagingSummary="true">
             <HeaderTemplate>
@@ -140,7 +141,7 @@
     /// </summary>
     [Parameter]
     public int UserId { get; set; }
-    
+
     /// <summary>
     ///     Get help text to display when the password is required.
     /// </summary>
@@ -223,7 +224,6 @@
     }
 
     /// <summary>
-    /// 
     /// </summary>
     private async Task ResetAsync()
     {

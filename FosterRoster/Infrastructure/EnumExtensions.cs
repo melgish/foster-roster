@@ -1,6 +1,6 @@
-﻿namespace FosterRoster.Infrastructure;
+﻿using System.ComponentModel.DataAnnotations;
 
-using System.ComponentModel.DataAnnotations;
+namespace FosterRoster.Infrastructure;
 
 public static class EnumExtensions
 {
@@ -12,17 +12,17 @@ public static class EnumExtensions
         /// <returns></returns>
         public string ToDisplay()
         {
-            var stringValue = value.ToString();
+            string stringValue = value.ToString();
             return value
                     .GetType()
                     .GetMember(stringValue)
                     .SelectMany(e => e.GetCustomAttributes(false).OfType<DisplayAttribute>())
                     .FirstOrDefault() switch
-            {
-                { Description: { } description } => description,
-                { Name: { } name } => name,
-                _ => stringValue
-            };
+                {
+                    { Description: {} description } => description,
+                    { Name: {} name } => name,
+                    _ => stringValue
+                };
         }
     }
 }

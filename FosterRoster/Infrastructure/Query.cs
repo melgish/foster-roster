@@ -1,13 +1,13 @@
-﻿namespace FosterRoster.Infrastructure;
-
-using Data;
+﻿using FosterRoster.Data;
 using System.Collections;
 using System.Linq.Expressions;
 
+namespace FosterRoster.Infrastructure;
+
 /// <summary>
-/// A disposable wrapper around a DbSet.
-/// A compromise between coupling repositories with Radzen or
-/// directly exposing the database context inside components
+///     A disposable wrapper around a DbSet.
+///     A compromise between coupling repositories with Radzen or
+///     directly exposing the database context inside components
 /// </summary>
 /// <param name="context"></param>
 /// <param name="set"></param>
@@ -16,6 +16,28 @@ public sealed class Query<TEntity>(object context, IQueryable<TEntity> set)
     : IQueryable<TEntity>, IDisposable, IAsyncDisposable
     where TEntity : class
 {
+
+    // IAsyncDisposable implementation
+    public async ValueTask DisposeAsync()
+    {
+        if (context is IAsyncDisposable asyncScope)
+        {
+            await asyncScope.DisposeAsync();
+        }
+        else
+        {
+            Dispose();
+        }
+    }
+
+    // IDisposable implementation
+    public void Dispose()
+    {
+        if (context is IDisposable disposable)
+        {
+            disposable.Dispose();
+        }
+    }
     // IQueryable<T> implementation
     public IEnumerator<TEntity> GetEnumerator() => set.GetEnumerator();
 
@@ -26,27 +48,12 @@ public sealed class Query<TEntity>(object context, IQueryable<TEntity> set)
     public Expression Expression => set.Expression;
 
     public IQueryProvider Provider => set.Provider;
-
-    // IDisposable implementation
-    public void Dispose()
-    {
-        if (context is IDisposable disposable) disposable.Dispose();
-    }
-
-    // IAsyncDisposable implementation
-    public async ValueTask DisposeAsync()
-    {
-        if (context is IAsyncDisposable asyncScope)
-            await asyncScope.DisposeAsync();
-        else
-            Dispose();
-    }
 }
 
 public static class Query
 {
     /// <summary>
-    /// Create a new queryable around the supplied DbSet.
+    ///     Create a new queryable around the supplied DbSet.
     /// </summary>
     /// <param name="dbContextFactory">Factory to create a database context</param>
     /// <param name="setFactory">Function to select set to modify.</param>
@@ -57,12 +64,12 @@ public static class Query
         Func<FosterRosterDbContext, IQueryable<TEntity>> setFactory
     ) where TEntity : class
     {
-        var db = await dbContextFactory.CreateDbContextAsync();
+        FosterRosterDbContext db = await dbContextFactory.CreateDbContextAsync();
         return new Query<TEntity>(db, setFactory(db));
     }
 
     /// <summary>
-    /// Create a new queryable around a scoped service
+    ///     Create a new queryable around a scoped service
     /// </summary>
     /// <param name="factory">Factory to create the service scope</param>
     /// <param name="setFactory">Factory to create the queryable from the service</param>
@@ -74,8 +81,8 @@ public static class Query
         Func<TService, IQueryable<TEntity>> setFactory
     ) where TService : notnull where TEntity : class
     {
-        var scope = factory.CreateAsyncScope();
-        var instance = scope.ServiceProvider.GetRequiredService<TService>();
+        AsyncServiceScope scope = factory.CreateAsyncScope();
+        TService instance = scope.ServiceProvider.GetRequiredService<TService>();
         return Task.FromResult(new Query<TEntity>(scope, setFactory(instance)));
     }
 }
