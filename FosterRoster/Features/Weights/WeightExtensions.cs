@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace FosterRoster.Features.Weights;
 
 public static class WeightExtensions
@@ -60,7 +62,7 @@ public static class WeightExtensions
                 WeightUnit.lbs => "N2",
                 _ => throw InvalidUnit(to)
             };
-            return $"{value.ToString(format)} {to}";
+            return $"{value.ToString(format, CultureInfo.CurrentCulture)} {to}";
         }
     }
 }

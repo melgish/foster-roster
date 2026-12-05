@@ -20,7 +20,7 @@ public static class RadzenExtensions
         /// <param name="args"></param>
         /// <returns></returns>
         private IQueryable<TEntity> Where(LoadDataArgs args)
-            => string.IsNullOrWhiteSpace(args.Filter) ? queryable : Dynamic.Where(queryable, args.Filter);
+            => string.IsNullOrWhiteSpace(args.Filter) ? queryable : queryable.Where(args.Filter);
 
         /// <summary>
         ///     Applies Radzen Grid paging to a queryable.

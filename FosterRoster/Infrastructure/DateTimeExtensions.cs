@@ -1,4 +1,6 @@
-﻿namespace FosterRoster.Infrastructure;
+﻿using System.Globalization;
+
+namespace FosterRoster.Infrastructure;
 
 public static class DateTimeExtensions
 {
@@ -21,7 +23,7 @@ public static class DateTimeExtensions
         /// <returns>Formatted time value</returns>
         public string FormatLocalTime(TimeProvider timeProvider,
             string format = "g")
-            => dateTimeOffset.ToLocalTime(timeProvider).ToString(format);
+            => dateTimeOffset.ToLocalTime(timeProvider).ToString(format, CultureInfo.CurrentCulture);
 
         /// <summary>
         ///     Formats a DateTimeOffset as a relative time string.

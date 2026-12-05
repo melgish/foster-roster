@@ -177,10 +177,10 @@
                 _ => string.Empty
             };
 
-        return (bool)await DialogService.OpenAsync<ConfirmMultiTaskCreate>("Confirm Create", new()  
+        return await DialogService.OpenAsync<ConfirmMultiTaskCreate>("Confirm Create", new Dictionary<string, object?>
         {
-            ["Count"] = _model.FelineIds.Count,
-            ["Names"] = names
+            [nameof(ConfirmMultiTaskCreate.Count)] = _model.FelineIds.Count,
+            [nameof(ConfirmMultiTaskCreate.Names)] = names
         });
     }
 

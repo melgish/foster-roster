@@ -1,6 +1,7 @@
 ﻿using FosterRoster.Data;
 using FosterRoster.Features.Account;
 using Microsoft.AspNetCore.Identity;
+using System.Globalization;
 
 namespace FosterRoster.Features.Users;
 
@@ -71,7 +72,7 @@ public sealed class UserRepository(IServiceScopeFactory scopeFactory) : IReposit
         // UserManager will raise a concurrency exception if a proxy user
         // is passed to delete. Load the user from the database in order to 
         // delete it.
-        return await userManager.FindByIdAsync(userId.ToString()) switch
+        return await userManager.FindByIdAsync(userId.ToString(CultureInfo.InvariantCulture)) switch
         {
             {} user => Map(await userManager.DeleteAsync(user)),
             null => Result.Fail(new NotFoundError())
