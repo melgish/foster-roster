@@ -1,4 +1,5 @@
 ﻿@page "/planner"
+@using System.Runtime.CompilerServices
 @attribute [Authorize(Roles = "Admin,User")]
 @rendermode @(new InteractiveServerRenderMode(false))
 @inject NotificationService NotificationService
@@ -45,7 +46,7 @@
                     Property="@nameof(ChoreGridDto.DueDate)"
                     FilterOperator="FilterOperator.LessThanOrEquals"
                     FilterOperators="@([FilterOperator.LessThanOrEquals, FilterOperator.GreaterThanOrEquals, FilterOperator.IsNull, FilterOperator.IsNotNull])"
-                    FilterValue="TimeProvider.GetLocalNow().AddDays(2)"
+                    FilterValue="@_dateFilter"
                     FormatString="MM/dd h:mm tt"
                     SortOrder="SortOrder.Ascending"
                     Title="Due Date">
@@ -71,7 +72,15 @@
     private IEnumerable<ChoreGridDto>? _data;
     private RadzenDataGrid<ChoreGridDto>? _grid;
     private bool _isLoading;
+    
+    private DateTimeOffset _dateFilter = DateTimeOffset.MinValue;
 
+    protected override void OnInitialized()
+    {
+        _dateFilter = TimeProvider.GetLocalNow().AddDays(2);
+        base.OnInitialized();   
+    }
+    
     /// <summary>
     ///     Loads paged data for the grid.
     /// </summary>
