@@ -115,9 +115,7 @@
             {
                 <tr>
                     <td>@comment.TimeStamp.FormatLocalTime(TimeProvider)</td>
-                    <td>
-                        <RadzenHtml>@(new MarkupString(comment.Text))</RadzenHtml>
-                    </td>
+                    <td>@(new MarkupString(comment.Text))</td>
                 </tr>
             }
             </tbody>
